@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.bibliotheque.controller.BibliothequeController">
+
+<top>
+        <VBox style="-fx-background-color: #15173D; -fx-padding: 15;">
+            <Label text="Gestion de Bibliotheque" textFill="WHITE">visu
+                <font>
+                    <Font name="System Bold" size="24"/>
+                </font>
+            </Label>
+<!--            <Label text="Système de gestion CRUD complet" textFill="WHITE">-->
+<!--                <font>-->
+<!--                    <Font size="12"/>-->
+<!--                </font>-->
+<!--            </Label>-->
+        </VBox>
+    </top>
+
+    <!-- Contenu central -->
+    <center>
+        <VBox spacing="10" style="-fx-padding: 15;">
+
+            <!-- Barre de recherche -->
+            <HBox spacing="10" alignment="CENTER_LEFT"
+                  style="-fx-padding: 10; -fx-background-color: #f5f5f5; -fx-background-radius: 5;">
+                <Label text="Rechercher:" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="txtRecherche" promptText="Titre, auteur ou type..."
+                           HBox.hgrow="ALWAYS" onKeyReleased="#rechercherLivres"/>
+                <Button text="Rechercher" onAction="#rechercherLivres"
+                        style="-fx-background-color: #628141; -fx-text-fill: white;"/>
+            </HBox>
+
+            <!-- Formulaire de saisie -->
+            <VBox spacing="10"
+                  style="-fx-padding: 15; -fx-border-color: #ddd; -fx-border-width: 1; -fx-border-radius: 5;">
+                <Label text="Informations du livre" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+
+                <GridPane hgap="10" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="100" prefWidth="120"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Titre :" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="txtTitre" promptText="Minimum 2 caractères"
+                               GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                    <Label text="Auteur :" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtAuteur" promptText="Nom de l'auteur"
+                               GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                    <Label text="Année :" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <TextField fx:id="txtAnnee" promptText="Entre 1900 et 2026"
+                               GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                    <Label text="Prix :" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    <TextField fx:id="txtPrix" promptText="Prix en FCFA"
+                               GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                    <Label text="Type de livre :" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                    <ComboBox fx:id="cmbTypeLivre" promptText="Sélectionnez un type"
+                              GridPane.columnIndex="1" GridPane.rowIndex="4"
+                              maxWidth="Infinity"/>
+                </GridPane>
+
+                <!-- Boutons d'action -->
+                <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 15;">
+                    <Button fx:id="btnAjouter" text="Ajouter" onAction="#ajouterLivre"
+                            style="-fx-background-color: #628141; -fx-text-fill: white; -fx-min-width: 100;"/>
+                    <Button fx:id="btnModifier" text="Modifier" onAction="#modifierLivre"
+                            style="-fx-background-color: #FF9800; -fx-text-fill: white; -fx-min-width: 100;"/>
+                    <Button fx:id="btnSupprimer" text="Supprimer" onAction="#supprimerLivre"
+                            style="-fx-background-color: #BF1A1A; -fx-text-fill: white; -fx-min-width: 100;"/>
+                    <Button fx:id="btnNouveau" text="Nouveau" onAction="#nouveauLivre"
+                            style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-min-width: 100;"/>
+                </HBox>
+
+                <Label text=" Champs obligatoires" style="-fx-font-size: 10; -fx-text-fill: #666;"/>
+            </VBox>
+
+            <!-- Table des livres -->
+            <VBox VBox.vgrow="ALWAYS">
+                <Label text="Liste des livres"
+                       style="-fx-font-weight: bold; -fx-font-size: 14; -fx-padding: 0 0 10 0;"/>
+                <TableView fx:id="tableLivres" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                        <TableColumn fx:id="colTitre" text="Titre" prefWidth="200"/>
+                        <TableColumn fx:id="colAuteur" text="Auteur" prefWidth="150"/>
+                        <TableColumn fx:id="colAnnee" text="Année" prefWidth="80"/>
+                        <TableColumn fx:id="colPrix" text="Prix (FCFA)" prefWidth="80"/>
+                        <TableColumn fx:id="colType" text="Type" prefWidth="120"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </VBox>
+    </center>
+
+    <!-- Pied de page -->
+<!--    <bottom>-->
+<!--        <HBox style="-fx-background-color: #f5f5f5; -fx-padding: 10;">-->
+<!--            <Label text="© 2025 - Système de Gestion de Bibliothèque - JavaFX + PostgreSQL"/>-->
+<!--        </HBox>-->
+<!--    </bottom>-->
+
+</BorderPane>
